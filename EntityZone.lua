@@ -204,7 +204,7 @@ function EntityZone:addDebugBlip()
             end
             local coords = GetEntityCoords(self.entity)
             SetBlipCoords(blip, coords.x, coords.y, 0.0)
-            Wait(0)
+            Wait(100)
         end
     end)
 
