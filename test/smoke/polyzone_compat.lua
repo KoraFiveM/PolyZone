@@ -17,8 +17,8 @@ local scriptDir = debug.getinfo(1, "S").source:match("@?(.*/)") or "./"
 -- organisational choice, so keep this anchored on the resources/ root -- it
 -- survives either resource being re-filed again.
 local resourcesRoot = scriptDir .. "../../../../"
-local koraLibTestDir = resourcesRoot .. "[test]/kora_lib/test/"
-local koraLibRoot = koraLibTestDir .. "../"
+local koraLibTestDir = dofile(scriptDir .. "../kora_test_path.lua")(resourcesRoot .. "[test]/kora_lib/")
+local koraLibRoot = resourcesRoot .. "[test]/kora_lib/"
 package.path = koraLibTestDir .. "?.lua;" .. package.path
 
 local harness = require("harness")

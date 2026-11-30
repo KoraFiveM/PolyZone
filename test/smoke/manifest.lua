@@ -3,7 +3,7 @@
 -- wrapper's compatibility contract.
 local scriptDir = debug.getinfo(1, 'S').source:match('@?(.*/)') or './'
 local resourcesRoot = scriptDir .. '../../../../'
-local koraLibTestDir = resourcesRoot .. '[test]/kora_lib/test/'
+local koraLibTestDir = dofile(scriptDir .. '../kora_test_path.lua')(resourcesRoot .. '[test]/kora_lib/')
 package.path = koraLibTestDir .. '?.lua;' .. package.path
 
 local H = require('harness')
