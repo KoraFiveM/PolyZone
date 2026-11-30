@@ -1,11 +1,15 @@
-# PolyZone compatibility wrapper
+# PolyZone (Kora compatibility shim)
 
-This is kora_lib's optional PolyZone 2.6.2 compatibility wrapper. New kora_lib
+Kora compatibility shim for scripts that expect `PolyZone` 2.6.2, backed by the Kora framework's `kora_lib` zone engine. New kora_lib
 resources should use `Kora.zones` directly.
 
 ![PolyZone around the prison](https://i.imgur.com/InKNaoL.jpg)
 
-## Install only for a legacy manifest import
+## Requirements and installation
+
+Requires `kora_lib`; the Kora installer / txAdmin recipe adds this shim only when needed.
+
+### Install only for a legacy manifest import
 
 Keep this resource's folder name exactly `PolyZone` and start it only when an
 installed legacy resource imports an `@PolyZone/...` file in its manifest. It
@@ -47,7 +51,7 @@ client_scripts {
 ## Documentation
 For additional information on how to use PolyZone, please take a look at the [wiki](https://github.com/mkafrin/PolyZone/wiki)
 
-## kora_lib compatibility
+## Compatibility
 
 This optional wrapper maps the imported PolyZone APIs onto kora_lib's shared zone
 engine. Keep the manifest import order above, ensure `kora_lib` before `PolyZone`,
@@ -158,8 +162,12 @@ PolyZones retain the usual cached `min`, `max`, `size`, `center`, `area`, and
 `boundingRadius` fields, with `getBoundingBoxMin/Max/Size/Center()` accessors,
 without adding work to kora_lib's zone tick.
 
+## Credits
+
+Based on [PolyZone](https://github.com/mkafrin/PolyZone) by Michael Afrin (mkafrin), MIT licence. Upstream wiki: https://github.com/mkafrin/PolyZone/wiki
+
 ## Troubleshooting and Support
-For help troubleshooting issues you've encountered (that aren't in the FAQ), or to suggest new features, use the [issues page](https://github.com/mkafrin/PolyZone/issues). Just a reminder though, I do this in my free time and so there is no guarantee an issue will be fixed or a feature will be added. In lieu of my limited time, I will prioritize issues and bugs over features. 
+For problems with this shim, open an issue on this repository. Upstream PolyZone usage questions: [mkafrin/PolyZone issues](https://github.com/mkafrin/PolyZone/issues).
 
 ## FAQ - Frequently Asked Questions
 **I'm getting the error `attempt to index a nil value` when creating a zone, what's wrong?**
@@ -171,5 +179,5 @@ For help troubleshooting issues you've encountered (that aren't in the FAQ), or 
 **Is PolyZone faster than a distance check?**
 > There's a page in the wiki for that, [here](https://github.com/mkafrin/PolyZone/wiki/Is-PolyZone-faster-than-a-distance-check%3F).
 
-## License
+## Licence
 **Please see the LICENSE file. That file will always overrule anything mentioned in the README.md or wiki**
